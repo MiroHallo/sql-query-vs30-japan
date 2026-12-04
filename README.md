@@ -106,4 +106,4 @@ If you use this tools suite, please cite both the original database and the soft
 > Fujimoto, K., Midorikawa, S. (2006). Relationship between average shear-wave velocity and site amplification inferred from strong motion records at nearby station pairs. Journal of Japan Association for Earthquake Engineering 6(1), 11–22 (in Japanese). [https://doi.org/10.5610/jaee.6.11](https://doi.org/10.5610/jaee.6.11)
 
 ### For the specific software version:
-> Hallo, M. (2026). SQL Query Tool for Vs30 data in Japan (v1.2.4) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19386410](https://doi.org/10.5281/zenodo.19386410)
+> Hallo, M. (2026). SQL Query Tool for Vs30 data in Japan (v1.2.5) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19386410](https://doi.org/10.5281/zenodo.19386410)
