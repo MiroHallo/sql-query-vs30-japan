@@ -40,7 +40,7 @@ Python 3, SQLite, SQL engine, Automatic database download, Coordinate-based inde
 
 ## 4 REQUIREMENTS
 
-  Python: Validated for Python version 3.8 or higher (tested on 3.9.25 – 3.14.4)
+  Python: Version 3.8 or higher (tested on 3.8.20 - 3.14.4)
   
   Libraries: pandas, geopandas, sqlalchemy, requests, shapely
   
