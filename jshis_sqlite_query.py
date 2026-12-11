@@ -367,6 +367,7 @@ def main():
         with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
             f.write(header_text)
             f.write(out_text)
+            f.write('\n')
         print(f"[+] SUCCESS: Results saved to '{OUTPUT_FILE}'")
     else:
         print("[!] No matching data found for any input coordinates!")
