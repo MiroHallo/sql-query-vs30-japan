@@ -18,7 +18,7 @@ Research Institute for Earth Science and Disaster Resilience, NIED). It is
 specifically designed as a computational tool for high-performance spatial 
 queries in seismic hazard and risk analysis and site effect modeling.
 By replacing conventional coordinate transformation lookups with a fast, cached projection 
-algorithm, the tool accelerates multi-site distance calculations by 11x (legacy environments) 
+algorithm, the tool accelerates multi-site queries by 11x (legacy environments) 
 to 24x (modern environments), making it well-suited for extensive site-response workflows. 
 To support seamless integration into diverse research and engineering pipelines, it is 
 rigorously tested across various Python versions.
