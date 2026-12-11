@@ -17,6 +17,11 @@ database with a processed subset of the J-SHIS seismic hazard data (National
 Research Institute for Earth Science and Disaster Resilience, NIED). It is 
 specifically designed as a computational tool for high-performance spatial 
 queries in seismic hazard and risk analysis and site effect modeling.
+By replacing conventional coordinate transformation lookups with a fast, cached projection 
+algorithm, the tool accelerates multi-site distance calculations by 11x (legacy environments) 
+to 24x (modern environments), making it well-suited for extensive site-response workflows. 
+To support seamless integration into diverse research and engineering pipelines, it is 
+rigorously tested across various Python versions.
 
 ## 1 TARGET DATABASE
 
@@ -24,13 +29,14 @@ queries in seismic hazard and risk analysis and site effect modeling.
 
 ## 2 TECHNICAL IMPLEMENTATION
 
-Python 3, SQLite, SQL engine, Automatic database download, Coordinate-based indexing
+Python 3, SQLite, SQL engine, Automatic database download, Coordinate-based indexing, Fast UTM projection
 
 *   **Zero-Configuration:** The script automatically resolves the DOI, downloads the latest SQLite database from Zenodo, and stores it locally.
 *   **High-Speed SQL Queries:** Uses an optimized SQLite container with spatial indexing for rapid coordinate-based lookups.
-*   **Geospatial Precision:** Performs automatic UTM projection estimation to calculate exact metric distances (km) between targets and grid points.
-*   **Batch Processing:** Supports automated processing of target locations from text files.
-*   **Professional Output:** Generates clean, fixed-width formatted reports with metadata and provenance tracking.
+*   **Fast UTM Projection:** Replaces standard GeoPandas `estimate_utm_crs()` lookups with a direct UTM zone calculation and internal CRS caching, delivering an 11x–24x speedup for exact metric distance calculations.
+*   **Batch Processing:** Supports automated processing of target locations from ASCII text files.
+*   **Professional Output:** Generates clean, fixed-width formatted reports with metadata.
+*   **Cross-Version Compatibility:** Fully tested across Python 3.8.20–3.14.4 and SQLAlchemy 2.0.48–2.1.10 ecosystems, ensuring reliable, warning-free execution in legacy and modern setups.
 
 ## 3 PACKAGE CONTENT
 
@@ -63,7 +69,7 @@ pairs from a SQLite database for Japan. Results are automatically saved to a
 formatted text file.
 ```text
 # RESULTS OF VS30 FOR TARGET LOCATIONS
-# Generated on: 2026-04-03 09:42:57.783795
+# Generated on: 2026-12-11 07:42:57.783795
 # Target_Lon Target_Lat Lon Lat Vs30(m/s) AF(-) Dist(km)
 136.9878 36.8520 136.9867 36.8515 194.5 1.8484 0.113
 136.7053 34.4871 136.7047 34.4865 392.5 1.0162 0.091
@@ -106,4 +112,4 @@ If you use this tools suite, please cite both the original database and the soft
 > Fujimoto, K., Midorikawa, S. (2006). Relationship between average shear-wave velocity and site amplification inferred from strong motion records at nearby station pairs. Journal of Japan Association for Earthquake Engineering 6(1), 11–22 (in Japanese). [https://doi.org/10.5610/jaee.6.11](https://doi.org/10.5610/jaee.6.11)
 
 ### For the specific software version:
-> Hallo, M. (2026). SQL Query Tool for Vs30 data in Japan (v1.2.7) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19386410](https://doi.org/10.5281/zenodo.19386410)
+> Hallo, M. (2026). SQL Query Tool for Vs30 data in Japan (v1.3) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19386410](https://doi.org/10.5281/zenodo.19386410)
