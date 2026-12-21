@@ -4,8 +4,8 @@
 #
 # Author: Miroslav HALLO, Kyoto University
 # E-mail: hallo.miroslav.2a@kyoto-u.ac.jp
-# Tested with: Python 3.12.3, Pandas 3.0.2, GeoPandas 1.1.3
-#              SQLAlchemy 2.0.48, Requests 2.33.1, Shapely 2.1.2
+# Tested with: Python 3.14.4 (targeted on 3.8+), GeoPandas 1.2.1, Pandas 3.1.2
+#              SQLAlchemy 2.1.10, Requests 2.33.1, Shapely 2.2.0
 # Data source: https://doi.org/10.5281/zenodo.19379171
 # Description: Optimized tool for spatial querying of J-SHIS derived Vs30
 #              and Site Amplification data for Japan.
@@ -23,7 +23,7 @@
 # ANY WARRANTY. We would like to kindly ask you to acknowledge the authors
 # and don't remove their names from the code.
 #
-# You should have received copy of the GNU General Public License along
+# You should have received a copy of the GNU General Public License along
 # with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 # =============================================================================
