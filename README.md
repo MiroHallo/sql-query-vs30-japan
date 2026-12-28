@@ -36,7 +36,7 @@ Python 3, SQLite, SQL engine, Automatic database download, Coordinate-based inde
 *   **Fast UTM Projection:** Replaces standard GeoPandas `estimate_utm_crs()` lookups with a direct UTM zone calculation and internal CRS caching, delivering an 11x–24x speedup for exact metric distance calculations.
 *   **Batch Processing:** Supports automated processing of target locations from ASCII text files.
 *   **Professional Output:** Generates clean, fixed-width formatted reports with metadata.
-*   **Cross-Version Compatibility:** Fully tested across Python 3.8.20–3.14.4 and SQLAlchemy 2.0.48–2.1.10 ecosystems, ensuring reliable, warning-free execution in legacy and modern setups.
+*   **Cross-Version Compatibility:** Fully tested across Python 3.8.20–3.15.3 and SQLAlchemy 2.0.48–2.1.10 ecosystems, ensuring reliable, warning-free execution in legacy and modern setups.
 
 ## 3 PACKAGE CONTENT
 
@@ -46,7 +46,7 @@ Python 3, SQLite, SQL engine, Automatic database download, Coordinate-based inde
 
 ## 4 REQUIREMENTS
 
-  Python: Version 3.8 or higher (tested on 3.8.20 - 3.14.4)
+  Python: Version 3.8 or higher (tested on 3.8.20 - 3.15.3)
   
   Libraries: pandas, geopandas, sqlalchemy, requests, shapely
   
@@ -112,4 +112,4 @@ If you use this tools suite, please cite both the original database and the soft
 > Fujimoto, K., Midorikawa, S. (2006). Relationship between average shear-wave velocity and site amplification inferred from strong motion records at nearby station pairs. Journal of Japan Association for Earthquake Engineering 6(1), 11–22 (in Japanese). [https://doi.org/10.5610/jaee.6.11](https://doi.org/10.5610/jaee.6.11)
 
 ### For the specific software version:
-> Hallo, M. (2026). SQL Query Tool for Vs30 data in Japan (v1.3.1) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19386410](https://doi.org/10.5281/zenodo.19386410)
+> Hallo, M. (2026). SQL Query Tool for Vs30 data in Japan (v1.3.2) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.19386410](https://doi.org/10.5281/zenodo.19386410)

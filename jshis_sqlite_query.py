@@ -4,7 +4,7 @@
 #
 # Author: Miroslav HALLO, Kyoto University
 # E-mail: hallo.miroslav.2a@kyoto-u.ac.jp
-# Tested with: Python 3.14.4 (targeted on 3.8+), GeoPandas 1.2.1, Pandas 3.1.2
+# Tested with: Python 3.14.11 (targeted on 3.8+), GeoPandas 1.2.1, Pandas 3.1.2
 #              SQLAlchemy 2.1.10, Requests 2.33.1, Shapely 2.2.0
 # Data source: https://doi.org/10.5281/zenodo.19379171
 # Description: Optimized tool for spatial querying of J-SHIS derived Vs30
@@ -28,6 +28,7 @@
 #
 # =============================================================================
 
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Optional
@@ -49,6 +50,24 @@ class InputClass:
     ref_lon: float
     ref_lat: float
     delta: float = 0.01
+
+    def __post_init__(self) -> None:
+        """Validates configuration parameters and ensures correct types."""
+        # Check float constants
+        fields = ['ref_lon', 'ref_lat', 'delta']
+        for fi in fields:
+            value = getattr(self, fi)
+            if isinstance(value, bool) or not isinstance(value, (int, float)):
+                raise TypeError(f"{fi} must be a number (float).")
+            value = float(value)
+            setattr(self, fi, value)
+            if value != value or abs(value) == float("inf"):
+                raise ValueError(
+                    f"{fi} must be a finite number (not NaN or inf)."
+                )
+        # Validate delta
+        if self.delta <= 0:
+            raise ValueError("delta must be greater than zero.")
 
 
 @dataclass
@@ -90,10 +109,13 @@ def init_sql_engine(db_file: str) -> Optional[Engine]:
         engine (Engine): Active SQLAlchemy engine instance.
         None: If SQLite database file not found.
     """
+    if not isinstance(db_file, str):
+        raise TypeError("db_file must be a text string.")
+
     # Check if the SQLite database file exists
     full_db_path = Path(__file__).resolve().parent / db_file
     if not full_db_path.is_file():
-        print(f"[!] ERROR: Database '{full_db_path.absolute()}' not found!")
+        print(f"[!] WARNING: Database '{full_db_path.absolute()}' not found!")
         return None
 
     # Start SQL engine
@@ -113,13 +135,16 @@ def get_db_info(engine: Engine) -> None:
     Returns:
         None
     """
+    if not isinstance(engine, Engine):
+        raise TypeError("engine must be SQLAlchemy engine instance.")
+
     with engine.connect() as conn:
         try:
             info_df = pd.read_sql_table("db_info", conn)
             for _, row in info_df.iterrows():
                 print(f"{row['parameter'].upper()}: {row['value']}")
         except Exception:
-            print("[!] Table 'db_info' not available!")
+            print("[!] WARNING: Table 'db_info' not available!")
 
 
 # -----------------------------------------------------------------------------
@@ -133,6 +158,9 @@ def download_database(db_file: str) -> None:
     Returns:
         None
     """
+    if not isinstance(db_file, str):
+        raise TypeError("db_file must be a text string.")
+
     # DOI for the SQLite database
     doi = "10.5281/zenodo.19379171"
 
@@ -148,7 +176,8 @@ def download_database(db_file: str) -> None:
         record_id = rdoi.url.rstrip('/').split('/')[-1]
         down_url = (f"https://zenodo.org/records/{record_id}/"
                     f"files/{db_file}?download=1")
-        print(f"[*] Downloading from Zenodo (ID: {record_id}). Please wait...")
+        print(f"[*] Downloading from Zenodo (ID: {record_id}). Please wait...",
+              flush=True)
         with requests.get(down_url, stream=True) as r_down:
             r_down.raise_for_status()
             # Get total size
@@ -169,7 +198,8 @@ def download_database(db_file: str) -> None:
         print(f"\n[+] Download complete: {full_db_path.absolute()}")
 
     except Exception as e:
-        print(f"[!] ERROR: Failed to download SQlite database: {e}")
+        print(f"[!] WARNING: Failed to download SQlite database: {e}")
+        print(f"    You can download it manually on https://doi.org/{doi}")
         if full_db_path.exists():
             full_db_path.unlink()
 
@@ -188,6 +218,15 @@ def project_to_utm_fast(geo_data: gpd.GeoDataFrame, lon: float, lat: float,
     Returns:
         gpd.GeoDataFrame: Reprojected GeoDataFrame in metric UTM coordinates.
     """
+    if not isinstance(geo_data, gpd.GeoDataFrame):
+        raise TypeError("geo_data must be GeoDataFrame instance.")
+    if isinstance(lon, bool) or not isinstance(lon, (int, float)):
+        raise TypeError("lon must be a number (float).")
+    if isinstance(lat, bool) or not isinstance(lat, (int, float)):
+        raise TypeError("lat must be a number (float).")
+    lon = float(lon)
+    lat = float(lat)
+
     # Find the best UTM Zone
     zone = min(60, max(1, int((lon + 180.0) // 6) + 1))
     if lat >= 0:
@@ -206,17 +245,21 @@ def project_to_utm_fast(geo_data: gpd.GeoDataFrame, lon: float, lat: float,
 
 # -----------------------------------------------------------------------------
 # Get Vs30 from SQL database
-def get_vs30(input_params: dict, engine: Engine) -> Optional[Vs30Class]:
+def get_vs30(input_params: Dict[str, Any],
+             engine: Engine) -> Optional[Vs30Class]:
     """
     Extract Vs30 data from SQL database.
 
     Args:
-        input_params (dict): Dictionary with 'ref_lon', 'ref_lat', 'delta'.
+        input_params (Dict): Dictionary with 'ref_lon', 'ref_lat', 'delta'.
         engine (Engine): Active SQLAlchemy engine instance.
     Returns:
         Vs30Class: Object containing 'lon', 'lat', 'vs30', 'af', 'dist_km'.
         None: If no data is found in the search window.
     """
+    if not isinstance(engine, Engine):
+        raise TypeError("engine must be SQLAlchemy engine instance.")
+
     # Creates input object
     inp = InputClass(**input_params)
 
@@ -302,8 +345,7 @@ def main():
     print("[*] Initialize SQL engine")
     engine = init_sql_engine(DB_FILE)
     if not engine:
-        print("[!] SQL engine could not be initialized!")
-        return
+        raise RuntimeError("SQL engine could not be initialized!")
 
     print("[*] Database Info")
     get_db_info(engine)
@@ -312,14 +354,12 @@ def main():
     print("[*] Read input file")
     input_path = Path(INPUT_FILE)
     if not input_path.is_file():
-        print(f"[!] ERROR: Input file '{INPUT_FILE}' not found!")
-        return
+        raise FileNotFoundError(f"Input file '{INPUT_FILE}' not found!")
     try:
         targets = pd.read_csv(input_path, sep=r'\s+', comment='#', header=None,
                               names=['ref_lon', 'ref_lat'], usecols=[0, 1])
     except Exception as e:
-        print(f"[!] ERROR reading file: {e}")
-        return
+        raise RuntimeError(f"Unable to read file: {e}")
 
     # Extract Vs30 data from the SQL database
     print("[*] Extract Vs30 data")
@@ -376,4 +416,8 @@ def main():
 # -----------------------------------------------------------------------------
 # Entry point
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (TypeError, ValueError, RuntimeError, FileNotFoundError) as e:
+        print(f"[!] ERROR: {e}")
+        sys.exit(1)
